@@ -46,7 +46,7 @@
 			failedAfter: 'Abgebrochen nach {count}. Bitte erneut versuchen.',
 		},
 		en: {
-			title: 'Calendar history',
+			title: 'Calendar History',
 			intro: 'Shows in the large event editor of the Calendar app who created, changed, moved or deleted an event and what was changed.',
 			who: 'Who may see the history?',
 			admins: 'Administrators',
