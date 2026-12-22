@@ -48,7 +48,9 @@ These always apply in addition:
 **Display**
 
 - Show changed fields (before → after), or only "who and when"
-- Position: bottom right below rooms and resources (default), or top right below the event properties
+- Position: at the bottom in the right column next to the attendees (default; below rooms and
+  resources if they are set up), or at the top in the right column below the event properties. In
+  narrow windows the columns are stacked.
 - Collapsed by default (every user can expand and collapse it; the browser remembers the choice)
 
 **Retention:** entries are deleted after the configured number of days (default 365, 0 = never).

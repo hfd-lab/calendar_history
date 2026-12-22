@@ -49,7 +49,9 @@ Unabhängig davon gilt immer:
 **Anzeige**
 
 - Geänderte Felder anzeigen (vorher → nachher), oder nur „wer und wann“
-- Position: rechts unten unter Räumen und Ressourcen (Standard) oder rechts oben unter den Termin-Eigenschaften
+- Position: unten in der rechten Spalte neben den Teilnehmenden (Standard; sind Räume und Ressourcen
+  eingerichtet, darunter) oder oben in der rechten Spalte unter den Termin-Eigenschaften. In schmalen
+  Fenstern stehen die Spalten untereinander.
 - Verlauf zunächst eingeklappt (jeder Benutzer kann ein- und ausklappen, der Browser merkt sich das)
 
 **Aufbewahrung:** Einträge werden nach der eingestellten Zahl von Tagen gelöscht (Standard 365, 0 = nie).

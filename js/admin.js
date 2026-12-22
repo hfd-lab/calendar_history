@@ -25,8 +25,9 @@
 			detailsHint: 'Ausgeschaltet zeigt der Verlauf nur, wer wann etwas geändert hat.',
 			collapsed: 'Verlauf im Editor zunächst eingeklappt',
 			position: 'Position im Editor',
-			positionFooter: 'Rechts unten, unter Räumen und Ressourcen',
-			positionBody: 'Rechts oben, unter den Termin-Eigenschaften',
+			positionFooter: 'Unten, in der rechten Spalte neben den Teilnehmenden',
+			positionBody: 'Oben, in der rechten Spalte unter den Termin-Eigenschaften',
+			positionHint: 'Sind Räume und Ressourcen eingerichtet, steht der Verlauf unten unter ihnen. In schmalen Fenstern stehen die Spalten untereinander, dann erscheint der Verlauf weiter unten.',
 			retention: 'Aufbewahrung',
 			retentionLabel: 'Einträge löschen nach (Tagen, 0 = nie)',
 			save: 'Speichern',
@@ -63,8 +64,9 @@
 			detailsHint: 'When off, the history only shows who changed something and when.',
 			collapsed: 'History starts collapsed in the editor',
 			position: 'Position in the editor',
-			positionFooter: 'Bottom right, below rooms and resources',
-			positionBody: 'Top right, below the event properties',
+			positionFooter: 'At the bottom, in the right column next to the attendees',
+			positionBody: 'At the top, in the right column below the event properties',
+			positionHint: 'If rooms and resources are set up, the history appears below them. In narrow windows the columns are stacked, so the history appears further down.',
 			retention: 'Retention',
 			retentionLabel: 'Delete entries after (days, 0 = never)',
 			save: 'Save',
@@ -252,6 +254,7 @@
 			el('legend', { className: 'calhist-admin__label', text: t('position') }),
 			el('div', { className: 'calhist-admin__row' }, [positionFooter, el('label', { for: 'calhist-position-footer', text: t('positionFooter') })]),
 			el('div', { className: 'calhist-admin__row' }, [positionBody, el('label', { for: 'calhist-position-body', text: t('positionBody') })]),
+			el('p', { className: 'calhist-admin__hint', text: t('positionHint') }),
 		]))
 
 		// Retention
