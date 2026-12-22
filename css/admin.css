@@ -1,0 +1,117 @@
+/* Calendar History: admin settings */
+
+#calendar-history-admin h3 {
+	margin-top: calc(var(--default-grid-baseline, 4px) * 5);
+	margin-bottom: calc(var(--default-grid-baseline, 4px) * 2);
+	font-size: calc(var(--default-font-size, 15px) * 1.15);
+	font-weight: bold;
+}
+
+.calhist-admin__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: calc(var(--default-grid-baseline, 4px) * 2);
+	margin-block: calc(var(--default-grid-baseline, 4px) * 1);
+}
+
+.calhist-admin__row input[type="number"] {
+	width: 110px;
+}
+
+.calhist-admin__hint {
+	flex-basis: 100%;
+	max-width: 700px;
+	margin: 0 0 calc(var(--default-grid-baseline, 4px) * 2);
+	color: var(--color-text-maxcontrast);
+}
+
+.calhist-admin__label {
+	display: block;
+	margin-top: calc(var(--default-grid-baseline, 4px) * 2);
+	font-weight: bold;
+}
+
+.calhist-admin__groups {
+	max-width: 500px;
+	margin-bottom: calc(var(--default-grid-baseline, 4px) * 2);
+}
+
+.calhist-admin__groups input[type="search"] {
+	width: 100%;
+}
+
+.calhist-admin__chips,
+.calhist-admin__results {
+	list-style: none;
+	margin: calc(var(--default-grid-baseline, 4px) * 1) 0;
+	padding: 0;
+}
+
+.calhist-admin__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--default-grid-baseline, 4px) * 2);
+}
+
+.calhist-admin__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding-inline: 10px 2px;
+	border-radius: var(--border-radius-pill, 20px);
+	background-color: var(--color-primary-element-light, #e6f3fa);
+	color: var(--color-primary-element-light-text, var(--color-main-text));
+}
+
+.calhist-admin__chip button {
+	min-height: 28px;
+	min-width: 28px;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.calhist-admin__chip button:hover {
+	background-color: var(--color-primary-element-light-hover, #cce6f4);
+}
+
+.calhist-admin__results button {
+	width: 100%;
+	margin: 1px 0;
+	text-align: start;
+}
+
+.calhist-admin__empty {
+	color: var(--color-text-maxcontrast);
+}
+
+.calhist-admin__fieldset {
+	margin-top: calc(var(--default-grid-baseline, 4px) * 2);
+}
+
+.calhist-admin__actions {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--default-grid-baseline, 4px) * 3);
+	margin-top: calc(var(--default-grid-baseline, 4px) * 5);
+}
+
+.calhist-admin__status {
+	color: var(--color-text-maxcontrast);
+}
+
+.calhist-admin__actions--inline {
+	margin-top: 0;
+	margin-bottom: calc(var(--default-grid-baseline, 4px) * 4);
+}
+
+.calhist-admin__datastatus {
+	margin-bottom: calc(var(--default-grid-baseline, 4px) * 2);
+}

@@ -1,0 +1,185 @@
+/* Calendar History: panel in the large event editor */
+
+.calhist {
+	margin-top: calc(var(--default-grid-baseline, 4px) * 4);
+	border-top: 1px solid var(--color-border, #ededed);
+	padding-top: calc(var(--default-grid-baseline, 4px) * 2);
+	font-size: var(--default-font-size, 15px);
+	min-width: 0;
+}
+
+.calhist__toggle {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--default-grid-baseline, 4px) * 2);
+	width: 100%;
+	min-height: var(--default-clickable-area, 34px);
+	margin: 0;
+	padding: 0 calc(var(--default-grid-baseline, 4px) * 2);
+	border: none;
+	border-radius: var(--border-radius-element, var(--border-radius-large, 8px));
+	background: transparent;
+	color: var(--color-main-text);
+	font-weight: bold;
+	text-align: start;
+	cursor: pointer;
+}
+
+.calhist__toggle:hover,
+.calhist__toggle:focus-visible {
+	background-color: var(--color-background-hover);
+}
+
+.calhist__chevron {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-inline: 4px;
+	border-inline-end: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+	transition: transform 0.15s ease;
+}
+
+.calhist--collapsed .calhist__chevron {
+	transform: rotate(-45deg);
+}
+
+[dir="rtl"] .calhist--collapsed .calhist__chevron {
+	transform: rotate(135deg);
+}
+
+.calhist__count {
+	font-weight: normal;
+	color: var(--color-text-maxcontrast);
+}
+
+.calhist--collapsed .calhist__body {
+	display: none;
+}
+
+.calhist__body {
+	padding: calc(var(--default-grid-baseline, 4px) * 1) calc(var(--default-grid-baseline, 4px) * 2);
+}
+
+.calhist__hint {
+	color: var(--color-text-maxcontrast);
+	margin: calc(var(--default-grid-baseline, 4px) * 2) 0;
+}
+
+.calhist__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.calhist__entry {
+	position: relative;
+	padding-block: calc(var(--default-grid-baseline, 4px) * 2);
+	padding-inline-start: 14px;
+	border-inline-start: 2px solid var(--color-border-dark, #dbdbdb);
+}
+
+.calhist__entry::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: -5px;
+	top: calc(var(--default-grid-baseline, 4px) * 2 + 5px);
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: var(--color-primary-element, #0082c9);
+}
+
+.calhist__entry--trashed::before,
+.calhist__entry--deleted::before {
+	background-color: var(--color-element-error, var(--color-error-text, #db0606));
+}
+
+.calhist__entry--restored::before,
+.calhist__entry--created::before {
+	background-color: var(--color-element-success, var(--color-success-text, #2d7b41));
+}
+
+.calhist__entry--extra {
+	display: none;
+}
+
+.calhist__list--all .calhist__entry--extra {
+	display: list-item;
+}
+
+.calhist__line {
+	overflow-wrap: anywhere;
+}
+
+.calhist__time {
+	color: var(--color-text-maxcontrast);
+	font-size: var(--font-size-small, 13px);
+}
+
+.calhist__changes {
+	list-style: none;
+	margin: calc(var(--default-grid-baseline, 4px) * 1) 0 0;
+	padding: 0;
+	font-size: var(--font-size-small, 13px);
+}
+
+.calhist__change {
+	overflow-wrap: anywhere;
+	margin-block: 2px;
+}
+
+.calhist__field,
+.calhist__occ {
+	color: var(--color-text-maxcontrast);
+}
+
+.calhist__old {
+	text-decoration: line-through;
+	color: var(--color-text-maxcontrast);
+}
+
+.calhist__arrow {
+	color: var(--color-text-maxcontrast);
+}
+
+.calhist__added,
+.calhist__removed {
+	display: inline-block;
+	margin-inline-end: 6px;
+}
+
+.calhist__added {
+	color: var(--color-success-text, var(--color-success, #2d7b41));
+}
+
+.calhist__removed {
+	color: var(--color-error-text, var(--color-error, #db0606));
+	text-decoration: line-through;
+}
+
+.calhist__swatch {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-inline-end: 4px;
+	border-radius: 50%;
+	vertical-align: middle;
+	border: 1px solid var(--color-border-dark, #dbdbdb);
+}
+
+.calhist__more {
+	margin-top: calc(var(--default-grid-baseline, 4px) * 2);
+	padding: 0 calc(var(--default-grid-baseline, 4px) * 3);
+	min-height: var(--default-clickable-area, 34px);
+	border: none;
+	border-radius: var(--border-radius-element, var(--border-radius-large, 8px));
+	background-color: var(--color-primary-element-light, #e6f3fa);
+	color: var(--color-primary-element-light-text, var(--color-main-text));
+	cursor: pointer;
+}
+
+.calhist__more:hover {
+	background-color: var(--color-primary-element-light-hover, #cce6f4);
+}

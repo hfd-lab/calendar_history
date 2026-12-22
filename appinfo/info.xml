@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>calendar_history</id>
+	<name>Calendar History</name>
+	<name lang="de">Kalender-Verlauf</name>
+	<summary>See who created and changed calendar events, with a change history in the event editor</summary>
+	<summary lang="de">Zeigt, wer Termine angelegt und geändert hat, mit Verlauf im Termin-Editor</summary>
+	<description><![CDATA[Records every change to calendar events and tasks: who created, changed, moved, deleted or restored them, when, and what exactly changed (before → after).
+
+The history appears as a collapsible section in the large event editor of the Calendar app. Changes are recorded no matter where they were made: in the web interface or via CalDAV (phones, Thunderbird, Outlook …).
+
+**Administrators decide who may see the history:** administrators, the calendar owner, everyone who can open the calendar and/or members of selected groups. Private events stay visible to the owner only; for confidential events others only see who changed them and when.
+
+Further settings: show or hide the changed fields, position of the section in the editor, collapsed by default, how long entries are kept. Who and when of changes from before the installation can be imported from the Activity app with one click.
+
+The section in the editor relies on the structure of the Calendar app's editor (tested with Calendar 6.6). If a Calendar update changes it, recording continues, only the section may not show until this app is updated.]]></description>
+	<description lang="de"><![CDATA[Zeichnet jede Änderung an Kalenderterminen und Aufgaben auf: wer sie angelegt, geändert, verschoben, gelöscht oder wiederhergestellt hat, wann, und was genau sich geändert hat (vorher → nachher).
+
+Der Verlauf erscheint als einklappbarer Bereich im großen Termin-Editor der Kalender-App. Aufgezeichnet wird unabhängig davon, wo geändert wurde: in der Weboberfläche oder per CalDAV (Handy, Thunderbird, Outlook …).
+
+**Admins legen fest, wer den Verlauf sehen darf:** Administratoren, der Besitzer des Kalenders, alle, die den Kalender öffnen können, und/oder Mitglieder ausgewählter Gruppen. Private Termine sieht nur der Besitzer; bei vertraulichen Terminen sehen andere nur, wer wann geändert hat.
+
+Weitere Einstellungen: geänderte Felder anzeigen oder ausblenden, Position im Editor, zunächst eingeklappt, Aufbewahrungsdauer. Wer und wann von Änderungen vor der Installation lässt sich per Knopfdruck aus der Aktivitäten-App übernehmen.
+
+Der Bereich im Editor hängt vom Aufbau des Editors der Kalender-App ab (getestet mit Kalender 6.6). Ändert ein Kalender-Update diesen Aufbau, läuft die Aufzeichnung weiter, nur der Bereich erscheint eventuell erst nach einem Update dieser App wieder.]]></description>
+	<version>1.0.0</version>
+	<licence>AGPL-3.0-or-later</licence>
+	<author>hfd-lab</author>
+	<namespace>CalendarHistory</namespace>
+	<category>organization</category>
+	<category>office</category>
+	<website>https://github.com/hfd-lab/calendar_history</website>
+	<bugs>https://github.com/hfd-lab/calendar_history/issues</bugs>
+	<repository type="git">https://github.com/hfd-lab/calendar_history.git</repository>
+	<dependencies>
+		<php min-version="8.2"/>
+		<nextcloud min-version="32" max-version="33"/>
+	</dependencies>
+	<background-jobs>
+		<job>OCA\CalendarHistory\BackgroundJob\CleanupJob</job>
+	</background-jobs>
+	<repair-steps>
+		<install>
+			<step>OCA\CalendarHistory\Migration\InstallStep</step>
+		</install>
+	</repair-steps>
+	<commands>
+		<command>OCA\CalendarHistory\Command\Baseline</command>
+		<command>OCA\CalendarHistory\Command\ImportActivity</command>
+	</commands>
+	<settings>
+		<admin>OCA\CalendarHistory\Settings\AdminSettings</admin>
+	</settings>
+</info>
