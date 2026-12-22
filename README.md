@@ -1,109 +1,109 @@
-# Kalender-Verlauf (calendar_history)
+# Calendar History (calendar_history)
 
-Nextcloud-App, die bei Kalenderterminen aufzeichnet, **wer** sie **wann** angelegt,
-geändert, verschoben, gelöscht oder wiederhergestellt hat und **was** sich dabei
-geändert hat (vorher → nachher). Der Verlauf erscheint im großen Termin-Editor der
-Kalender-App als einklappbares Feld. Wer den Verlauf sehen darf, legen Admins fest.
+🇩🇪 [Deutsche Version](README.de.md)
 
-Getestet mit Nextcloud 33.0.12, Kalender-App 6.6.7, PostgreSQL 16 und MariaDB 11.4.
+A Nextcloud app that records **who** created, changed, moved, deleted or restored calendar events,
+**when**, and **what** exactly changed (before → after). The history appears as a collapsible section
+in the large event editor of the Calendar app. Administrators decide who may see it.
+
+Tested with Nextcloud 33.0.12, Calendar 6.6.7, PostgreSQL 16 and MariaDB 11.4.
 
 ## Installation
 
-**Über den App Store (empfohlen):** In Nextcloud unter *Apps* nach „Kalender-Verlauf“ suchen und
-*Herunterladen und aktivieren* klicken. Danach unter *Verwaltungseinstellungen → Groupware →
-Kalender-Verlauf* festlegen, wer den Verlauf sehen darf, und im Abschnitt *Daten*:
+**From the App Store (recommended):** In Nextcloud, open *Apps*, search for "Calendar History" and
+click *Download and enable*. Then go to *Administration settings → Groupware → Calendar History*,
+choose who may see the history, and in the *Data* section:
 
-- **Stand jetzt sichern:** Damit zeigt schon die erste Änderung „vorher → nachher“. Ohne Klick
-  erledigt das die App nach und nach im Hintergrund (per Cron).
-- **Aus der Aktivitäten-App übernehmen** (optional): übernimmt „wer und wann“ für die Zeit vor der
-  Installation. Die Aktivitäten-App speichert nicht, *was* geändert wurde, diese Einträge haben daher
-  keine Details. Mehrfaches Klicken erzeugt keine doppelten Einträge.
+- **Store current state now:** makes the very first change already show "before → after". Without
+  this, the app does it gradually in the background (via cron).
+- **Import from the Activity app** (optional): adds "who and when" for the time before the
+  installation. The Activity app does not store *what* was changed, so these entries have no details.
+  Running it again does not create duplicates.
 
-**Von Hand (mit Zugriff auf den Server):**
+**Manually (with access to the server):**
 
-1. Den Ordner `calendar_history` nach `custom_apps/` (oder `apps/`) kopieren und dem
-   Webserver-Benutzer geben, z. B. `chown -R www-data:www-data custom_apps/calendar_history`
+1. Copy the `calendar_history` folder to `custom_apps/` (or `apps/`) and hand it to the web server
+   user, e.g. `chown -R www-data:www-data custom_apps/calendar_history`
 2. `sudo -u www-data php occ app:enable calendar_history`
-3. Die beiden Knöpfe oben gibt es auch als Befehle:
-   `occ calendar_history:baseline` und `occ calendar_history:import-activity [--dry-run]`
+3. Both buttons above are also available as commands:
+   `occ calendar_history:baseline` and `occ calendar_history:import-activity [--dry-run]`
 
-## Einstellungen
+## Settings
 
-*Verwaltungseinstellungen → Groupware → Kalender-Verlauf*
+*Administration settings → Groupware → Calendar History*
 
-**Wer darf den Verlauf sehen?** Eine passende Regel genügt:
+**Who may see the history?** One matching rule is enough:
 
-- Administratoren
-- Besitzer des Kalenders
-- Alle, die den Kalender öffnen können
-- Mitglieder ausgewählter Gruppen
+- Administrators
+- The owner of the calendar
+- Everyone who can open the calendar
+- Members of selected groups
 
-Unabhängig davon gilt immer:
+These always apply in addition:
 
-- Den Verlauf eines Termins sieht nur, wer den Kalender selbst öffnen darf.
-- **Private** Termine: Den Verlauf sieht nur der Besitzer des Kalenders.
-- **Vertrauliche** Termine: Andere sehen nur, wer wann etwas geändert hat, aber keine Titel oder Inhalte.
+- Only people who can open the calendar themselves see the history of its events.
+- **Private** events: only the owner of the calendar sees the history.
+- **Confidential** events: others only see who changed something and when, but no titles or content.
 
-**Anzeige**
+**Display**
 
-- Geänderte Felder anzeigen (vorher → nachher), oder nur „wer und wann“
-- Position: rechts unten unter Räumen und Ressourcen (Standard) oder rechts oben unter den Termin-Eigenschaften
-- Verlauf zunächst eingeklappt (jeder Benutzer kann ein- und ausklappen, der Browser merkt sich das)
+- Show changed fields (before → after), or only "who and when"
+- Position: bottom right below rooms and resources (default), or top right below the event properties
+- Collapsed by default (every user can expand and collapse it; the browser remembers the choice)
 
-**Aufbewahrung:** Einträge werden nach der eingestellten Zahl von Tagen gelöscht (Standard 365, 0 = nie).
+**Retention:** entries are deleted after the configured number of days (default 365, 0 = never).
 
-## Was aufgezeichnet wird
+## What is recorded
 
-- Anlegen, Ändern, Verschieben in einen anderen Kalender, Löschen (Papierkorb), Wiederherstellen,
-  endgültiges Löschen
-- Unterschiede bei: Titel, Beginn, Ende, Ganztägig, Ort, Beschreibung, Status, Sichtbarkeit,
-  Anzeigen als (frei/beschäftigt), Kategorien, Farbe, Link, Wiederholung, entfernten Einzelterminen
-  einer Serie, einzeln geänderten Terminen einer Serie, Erinnerungen, Anhängen, Organisator,
-  Teilnehmenden und deren Zu-/Absagen; bei Aufgaben zusätzlich Fälligkeit, Priorität, Fortschritt
-- Egal, ob über die Weboberfläche oder per CalDAV (Handy, Thunderbird, Outlook …) geändert wurde
+- Creating, changing, moving to another calendar, deleting (trash bin), restoring, deleting permanently
+- Differences in: title, start, end, all-day, location, description, status, visibility, show as
+  (free/busy), categories, color, link, recurrence, removed occurrences of a series, individually
+  changed occurrences of a series, reminders, attachments, organizer, attendees and their responses;
+  for tasks also due date, priority and progress
+- No matter whether the change was made in the web interface or via CalDAV (phones, Thunderbird,
+  Outlook …)
 
-Nicht aufgezeichnet werden:
+Not recorded:
 
-- Rein technische Änderungen ohne sichtbaren Unterschied (z. B. eine bestätigte Erinnerung in Thunderbird)
-- Der Geburtstagskalender und abonnierte Kalender
+- Purely technical changes without a visible difference (e.g. a dismissed reminder in Thunderbird)
+- The birthday calendar and subscribed calendars
 
-Änderungen ohne angemeldeten Benutzer (z. B. eine Einladungsantwort per Link oder Aufräumarbeiten
-im Hintergrund) erscheinen als „System“.
+Changes made without a logged-in user (e.g. an invitation response via link, or cleanup jobs in the
+background) appear as "System".
 
-## Wie es funktioniert
+## How it works
 
-- Die App hört auf die Ereignisse, die Nextcloud beim Speichern von Terminen auslöst. Sie speichert
-  pro Termin eine Kopie des letzten Stands (`oc_calhist_snap`) und vergleicht bei jeder Änderung damit.
-  Die Einträge stehen in `oc_calhist_log`.
-- Speicherbedarf: ungefähr noch einmal so viel wie die Kalenderdaten selbst, plus die Verlaufseinträge.
-- Fehler beim Aufzeichnen werden ins Nextcloud-Log geschrieben, verhindern aber nie das Speichern eines Termins.
-- Das Feld im Editor ist ein kleines Skript, das die App nur auf Seiten der Kalender-App lädt, und nur
-  für Personen, die nach den Einstellungen überhaupt einen Verlauf sehen dürfen. Die Kalender-App selbst
-  wird **nicht** verändert.
+- The app listens to the events Nextcloud dispatches when calendar objects are saved. For every event
+  it keeps a copy of the last state (`oc_calhist_snap`) and compares each change against it. The
+  history entries are stored in `oc_calhist_log`.
+- Storage: roughly the size of the calendar data once more, plus the history entries.
+- Errors while recording are written to the Nextcloud log, but never prevent an event from being saved.
+- The section in the editor is a small script that the app loads only on pages of the Calendar app,
+  and only for people who may see any history according to the settings. The Calendar app itself is
+  **not** modified.
 
-## Nach Updates prüfen
+## After updates
 
-Die Kalender-App bietet keine offizielle Schnittstelle für eigene Felder im Editor. Das Skript erkennt den
-großen Editor an seiner Adresse (`…/edit/full/…`) und an den Bereichen `.app-full-footer__right` bzw.
-`.app-full-body__right`. Ändert ein Update der Kalender-App diesen Aufbau, erscheint das Feld nicht mehr.
-Der Kalender funktioniert dann trotzdem normal, und die Aufzeichnung läuft weiter. Nur das Skript
-`js/editor-panel.js` muss dann angepasst werden.
+The Calendar app has no official extension point for custom sections in its editor. The script
+recognizes the large editor by its URL (`…/edit/full/…`) and by the areas `.app-full-footer__right`
+and `.app-full-body__right`. If a Calendar update changes this structure, the section no longer
+appears. The calendar keeps working normally and recording continues; only `js/editor-panel.js` needs
+to be adapted.
 
-Die App ist für Nextcloud 32 bis 33 freigegeben (`appinfo/info.xml`). Bei einem Update auf Nextcloud 34
-deaktiviert Nextcloud die App, bis eine Version mit erhöhter `max-version` erscheint. Die gespeicherten
-Daten bleiben dabei erhalten, aufgezeichnet wird in dieser Zeit aber nichts.
+The app supports Nextcloud 32 to 33 (`appinfo/info.xml`). When updating to Nextcloud 34, Nextcloud
+disables the app until a version with a higher `max-version` is released. Stored data is kept, but
+nothing is recorded in the meantime.
 
-## Entfernen
+## Uninstalling
 
-Unter *Apps* bei „Kalender-Verlauf“ auf *Deaktivieren* (oder `occ app:disable calendar_history`).
-Die Tabellen `oc_calhist_log` und `oc_calhist_snap` bleiben dabei erhalten und können bei Bedarf
-von Hand gelöscht werden.
+In *Apps*, click *Disable* for "Calendar History" (or `occ app:disable calendar_history`). The tables
+`oc_calhist_log` and `oc_calhist_snap` are kept and can be dropped manually if needed.
 
-## Datenschutz
+## Privacy
 
-Der Verlauf speichert personenbezogene Daten (wer hat wann was geändert). Informiert die Beteiligten
-darüber und wählt eine passende Aufbewahrungsfrist.
+The history stores personal data (who changed what and when). Inform the people concerned and choose
+a suitable retention period.
 
-## Lizenz
+## License
 
-AGPL-3.0-or-later, siehe [LICENSE](LICENSE).
+AGPL-3.0-or-later, see [LICENSE](LICENSE).
